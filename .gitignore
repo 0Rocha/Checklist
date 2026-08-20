@@ -19,6 +19,11 @@
 
 # production
 /build
+/dist
+
+# electron
+/*.exe
+/*.blockmap
 
 # misc
 .DS_Store

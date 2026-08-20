@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Checklist
 
-## Getting Started
+Aplicação local de checklist com categorias, tarefas e subtarefas. Funciona no navegador e como aplicativo desktop Windows (`.exe`).
 
-First, run the development server:
+## Funcionalidades
+
+- Categorias e tarefas totalmente editáveis
+- Subtarefas com expandir/recolher e progresso `X/Y`
+- Persistência automática em `localStorage` (sem botão Salvar)
+- Importação e exportação CSV (compatível com arquivos antigos)
+- Offline, sem backend
+
+## Desenvolvimento (web)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Desenvolvimento (desktop)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Com o Next rodando em paralelo, abre uma janela Electron:
 
-## Learn More
+```bash
+npm run electron:dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Gerar o executável Windows
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build:windows
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Isso:
 
-## Deploy on Vercel
+1. Exporta a interface Next.js para a pasta `out/`
+2. Empacota com Electron Builder
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Onde fica o instalador
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+dist/
+  Checklist-Setup.exe
+```
+
+Execute `Checklist-Setup.exe` para instalar. Depois use o atalho **Checklist** no menu Iniciar ou na área de trabalho.
+
+Não é necessário abrir o navegador nem usar o terminal no dia a dia.
+
+## Persistência dos dados
+
+Os dados ficam no `localStorage` do Chromium embutido.
+
+No Windows (app desktop), o perfil fica em algo como:
+
+```text
+%APPDATA%\Checklist\
+```
+
+Isso sobrevive a:
+
+- Fechar o programa
+- Reiniciar o Windows
+- Atualizações do app (mesmo `appId`: `com.checklist.app`)
+
+## CSV
+
+### Formato antigo (ainda suportado na importação)
+
+```csv
+categoria,tarefa,concluida
+Suporte,WhatsApp,false
+```
+
+### Formato atual (exportação)
+
+```csv
+categoria,tarefa,subtarefa,concluida
+Dev,Criar sistema web,,false
+Dev,Criar sistema web,Criar estrutura,true
+```
+
+- Linha com `subtarefa` vazia = estado da tarefa
+- Linha com `subtarefa` preenchida = subtarefa
+
+## Scripts úteis
+
+| Comando | Descrição |
+|---------|-----------|
+| `npm run dev` | App web local |
+| `npm run electron:dev` | App desktop em modo desenvolvimento |
+| `npm run build` | Export estático Next (`out/`) |
+| `npm run build:windows` | Gera `dist/Checklist-Setup.exe` |
+| `npm run lint` | ESLint |

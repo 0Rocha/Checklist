@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --app-bg: #f8fafc;
+  --app-bg-accent: #eef2ff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --fg: #0f172a;
+  --fg-muted: #64748b;
+  --fg-subtle: #94a3b8;
+  --accent: #4f46e5;
+  --accent-hover: #6366f1;
+  --accent-muted: #eef2ff;
+  --accent-fg: #4338ca;
+  --danger: #e11d48;
+  --danger-hover: #f43f5e;
+  --danger-muted: #fff1f2;
+  --success: #047857;
+  --success-muted: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-fg: #064e3b;
+  --danger-border: #fecdd3;
+  --danger-fg: #881337;
+  --info-border: #e2e8f0;
+  --info-bg: #ffffff;
+  --info-fg: #1e293b;
+  --checkbox-bg: #ffffff;
+  --checkbox-border: #cbd5e1;
+  --overlay: rgba(15, 23, 42, 0.4);
+  --shadow-accent: rgba(199, 210, 254, 0.7);
+  --progress-track: #f1f5f9;
+
+  --background: var(--app-bg);
+  --foreground: var(--fg);
+}
+
+[data-theme="dark"] {
+  --app-bg: #0f1115;
+  --app-bg-accent: #15182a;
+  --surface: #1b1f27;
+  --surface-raised: #222733;
+  --surface-muted: #15181e;
+  --border: #2c3340;
+  --border-subtle: #252a35;
+  --fg: #f3f4f6;
+  --fg-muted: #aeb4c0;
+  --fg-subtle: #7f8796;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-muted: rgba(129, 140, 248, 0.15);
+  --accent-fg: #a5b4fc;
+  --danger: #fb7185;
+  --danger-hover: #fda4af;
+  --danger-muted: rgba(251, 113, 133, 0.12);
+  --success: #34d399;
+  --success-muted: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.35);
+  --success-fg: #a7f3d0;
+  --danger-border: rgba(251, 113, 133, 0.35);
+  --danger-fg: #fecdd3;
+  --info-border: #2c3340;
+  --info-bg: #222733;
+  --info-fg: #e5e7eb;
+  --checkbox-bg: #15181e;
+  --checkbox-border: #4b5568;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --shadow-accent: rgba(79, 70, 229, 0.25);
+  --progress-track: #252a35;
+
+  --background: var(--app-bg);
+  --foreground: var(--fg);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-app-bg: var(--app-bg);
+  --color-app-bg-accent: var(--app-bg-accent);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-muted: var(--danger-muted);
+  --color-danger-border: var(--danger-border);
+  --color-danger-fg: var(--danger-fg);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-success-border: var(--success-border);
+  --color-success-fg: var(--success-fg);
+  --color-info-border: var(--info-border);
+  --color-info-bg: var(--info-bg);
+  --color-info-fg: var(--info-fg);
+  --color-checkbox-bg: var(--checkbox-bg);
+  --color-checkbox-border: var(--checkbox-border);
+  --color-overlay: var(--overlay);
+  --color-progress-track: var(--progress-track);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--app-bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.app-shell {
+  background: radial-gradient(
+    circle at top,
+    var(--app-bg-accent),
+    var(--app-bg) 45%
+  );
+  min-height: 100vh;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.22s ease-out;
 }
