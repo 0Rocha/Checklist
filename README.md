@@ -94,3 +94,14 @@ Dev,Criar sistema web,Criar estrutura,true
 | `npm run build` | Export estático Next (`out/`) |
 | `npm run build:windows` | Gera `dist/Checklist-Setup.exe` |
 | `npm run lint` | ESLint |
+
+## Clone C++ (Qt6) — protótipo nativo
+
+Para comparar footprint com Electron (~150 MB), existe um clone nativo em [`cpp-clone/`](cpp-clone/README.md):
+
+| Versão | Tamanho típico |
+|--------|----------------|
+| Electron (`Checklist-Setup.exe`) | ~150 MB+ |
+| Qt nativo (`ChecklistCpp.exe`) | ~5–15 MB* |
+
+\* Ver [`cpp-clone/README.md`](cpp-clone/README.md) para build, dependências e local dos dados (`%APPDATA%/ChecklistCpp/`).
